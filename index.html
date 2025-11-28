@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Cek Member Asrama</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef2f7;
+        padding: 20px;
+    }
+    .box {
+        max-width: 420px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #bbb;
+        font-size: 15px;
+    }
+    button {
+        background: #007bff;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #005fcc;
+    }
+    .result {
+        padding: 12px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+    .success {
+        background: #d4edda;
+        color: #155724;
+    }
+    .error {
+        background: #f8d7da;
+        color: #721c24;
+    }
+</style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Cek Member Asrama</h2>
+
+    <label>Nama Member:</label>
+    <input type="text" id="nama" placeholder="Masukkan nama...">
+
+    <label>Jenis Asrama:</label>
+    <select id="jenis">
+        <option value="">Pilih jenis...</option>
+        <option value="putra">Putra</option>
+        <option value="putri">Putri</option>
+    </select>
+
+    <label>Gedung Asrama:</label>
+    <select id="gedung">
+        <option value="">Pilih gedung...</option>
+        <option value="soekarno">Soekarno</option>
+        <option value="hatta">Hatta</option>
+        <option value="ahmad yani">Ahmad Yani</option>
+        <option value="d.sekartaji">D. Sekartaji</option>
+        <option value="d.ambarsari">D. Ambarsari</option>
+        <option value="cut meutia">Cut Meutia</option>
+        <option value="d.kilisuci">D. Kilisuci</option>
+    </select>
+
+    <button onclick="cek()">CEK MEMBER</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+// DATABASE (bebas kamu ubah)
+const data = [
+    { nama: "Budi", jenis: "putra", gedung: "soekarno" },
+    { nama: "Andi", jenis: "putra", gedung: "hatta" },
+    { nama: "Rizki", jenis: "putra", gedung: "ahmad yani" },
+    { nama: "Siti", jenis: "putri", gedung: "cut meutia" },
+    { nama: "Ayu", jenis: "putri", gedung: "d.ambarsari" },
+    { nama: "Dewi", jenis: "putri", gedung: "d.sekartaji" }
+];
+
+function cek() {
+    let nama = document.getElementById("nama").value.trim().toLowerCase();
+    let jenis = document.getElementById("jenis").value;
+    let gedung = document.getElementById("gedung").value;
+    let hasil = document.getElementById("hasil");
+
+    if (!nama || !jenis || !gedung) {
+        hasil.innerHTML = `<div class="result error">❗ Semua form harus diisi!</div>`;
+        return;
+    }
+
+    let find = data.find(m =>
+        m.nama.toLowerCase() === nama &&
+        m.jenis === jenis &&
+        m.gedung === gedung
+    );
+
+    if (find) {
+        hasil.innerHTML = `
+            <div class="result success">
+                ✔ <b>Data ditemukan!</b><br><br>
+                Nama: ${find.nama}<br>
+                Jenis Asrama: ${find.jenis}<br>
+                Gedung: ${find.gedung}
+            </div>
+        `;
+    } else {
+        hasil.innerHTML = `<div class="result error">✖ Data tidak ditemukan.</div>`;
+    }
+}
+</script>
+
+</body>
+</html>
